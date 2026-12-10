@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.archpulse.Maintenance1
+Exec=/usr/bin/archpulse-daemon
+User=root
+SystemdService=archpulse-daemon.service

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ArchPulse
+Comment=Local Linux monitoring and conservative maintenance
+Comment[de]=Lokales Linux-Monitoring und konservative Wartung
+Comment[pt_BR]=Monitoramento local e manutenção conservadora do Linux
+Exec=archpulse
+Icon=archpulse
+Terminal=false
+Categories=System;Monitor;
+Keywords=system;monitor;cache;maintenance;arch;
+StartupWMClass=archpulse

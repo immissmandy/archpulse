@@ -1,0 +1,15 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    steps:
+      - run: pacman -Syu --noconfirm git rust nodejs npm webkit2gtk-4.1 gtk3 libayatana-appindicator librsvg openssl dbus python
+      - uses: actions/checkout@v4
+      - run: npm --prefix apps/desktop ci
+      - run: bash scripts/check.sh
+      - run: cargo build --release --locked -p archpulse -p archpulse-daemon --features tauri/custom-protocol -j 2
+      - run: npm --prefix apps/desktop audit --audit-level=high

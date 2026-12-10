@@ -1,0 +1,12 @@
+[package]
+name = "archpulse-daemon"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+[dependencies]
+zbus.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+archpulse-core = { path = "../archpulse-core" }
+tracing = "0.1"
+tracing-subscriber = "0.3"

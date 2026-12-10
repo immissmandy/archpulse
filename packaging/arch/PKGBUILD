@@ -1,0 +1,42 @@
+# Maintainer: ArchPulse contributors
+pkgname=archpulse
+pkgver=0.1.0
+pkgrel=2
+pkgdesc='Local Linux monitoring and conservative maintenance (early release)'
+arch=('x86_64')
+license=('GPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'libgcc' 'openssl' 'systemd' 'dbus' 'polkit' 'coreutils')
+makedepends=('rust' 'nodejs' 'npm' 'pkgconf')
+optdepends=('pacman-contrib: checkupdates and privileged paccache maintenance' 'flatpak: application inspection' 'snapper: snapshot configuration inspection' 'iproute2: network inspection' 'power-profiles-daemon: energy profile inspection')
+source=("archpulse-$pkgver.tar.gz")
+sha256sums=('71a7696f3c10c4fcb3880a799c4fdedab321795cee2e83fc6a76ef94e4c4141e')
+options=('!lto' '!debug')
+build() {
+ cd "$srcdir/archpulse-$pkgver"
+ npm --prefix apps/desktop ci
+ npm --prefix apps/desktop run build
+ # Source archives normalize mtimes; refresh local Rust inputs for reused target caches.
+ find crates apps/desktop/src-tauri -type f -name '*.rs' -exec touch {} +
+ cargo build --release --locked -p archpulse -p archpulse-daemon --features tauri/custom-protocol -j 2
+}
+check() {
+ cd "$srcdir/archpulse-$pkgver"
+ cargo test --locked -p archpulse-core -p archpulse-daemon
+ npm --prefix apps/desktop test
+}
+package() {
+ cd "$srcdir/archpulse-$pkgver"
+ install -Dm755 "${CARGO_TARGET_DIR:-target}"/release/archpulse "$pkgdir/usr/bin/archpulse"
+ install -Dm755 "${CARGO_TARGET_DIR:-target}"/release/archpulse-daemon "$pkgdir/usr/bin/archpulse-daemon"
+ install -Dm644 packaging/desktop/archpulse.desktop "$pkgdir/usr/share/applications/archpulse.desktop"
+ install -Dm644 packaging/icons/archpulse.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/archpulse.svg"
+ install -Dm644 packaging/systemd/archpulse-daemon.service "$pkgdir/usr/lib/systemd/system/archpulse-daemon.service"
+ install -Dm644 packaging/dbus/org.archpulse.Maintenance1.service "$pkgdir/usr/share/dbus-1/system-services/org.archpulse.Maintenance1.service"
+ install -Dm644 packaging/dbus/org.archpulse.Maintenance1.conf "$pkgdir/usr/share/dbus-1/system.d/org.archpulse.Maintenance1.conf"
+ install -Dm644 packaging/polkit/org.archpulse.policy "$pkgdir/usr/share/polkit-1/actions/org.archpulse.policy"
+ install -Dm644 LICENSE "$pkgdir/usr/share/licenses/archpulse/LICENSE"
+ for doc in README.md SECURITY.md CONTRIBUTING.md CHANGELOG.md; do install -Dm644 "$doc" "$pkgdir/usr/share/doc/archpulse/$doc"; done
+ for doc in docs/*.md docs/*.txt docs/images/*.png; do install -Dm644 "$doc" "$pkgdir/usr/share/doc/archpulse/$doc"; done
+ for size in 64 512; do install -Dm644 "packaging/icons/archpulse-$size.png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/archpulse.png"; done
+ install -Dm644 packaging/icons/archpulse-symbolic.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/archpulse-symbolic.svg"
+}

@@ -1,0 +1,549 @@
+/* ArchPulse Observatory — original CSS/Motion effects, locally rendered. */
+:root {
+  --glow: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.app {
+  isolation: isolate;
+}
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.aurora {
+  position: absolute;
+  width: 65vw;
+  height: 65vw;
+  border-radius: 50%;
+  opacity: 0.14;
+  background: radial-gradient(ellipse, var(--accent), transparent 65%);
+  animation: aurora-drift 24s ease-in-out infinite alternate;
+}
+.aurora-one {
+  right: -25%;
+  top: -55%;
+}
+.aurora-two {
+  background: radial-gradient(ellipse, var(--purple), transparent 65%);
+  left: 10%;
+  bottom: -90%;
+  animation-delay: -12s;
+  opacity: 0.12;
+}
+.horizon-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.08;
+  mask-image: linear-gradient(transparent, black 80%);
+}
+.sidebar {
+  background: color-mix(in srgb, var(--sidebar) 96%, transparent);
+  border-right-color: color-mix(in srgb, var(--accent) 12%, var(--border));
+}
+.brand {
+  height: 99px;
+  letter-spacing: -1px;
+}
+.brand svg {
+  filter: drop-shadow(0 0 10px var(--glow));
+}
+.brand small {
+  letter-spacing: 2px;
+}
+nav button {
+  position: relative;
+  border-radius: 11px;
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.2s;
+}
+nav button:hover {
+  transform: translateX(3px);
+}
+nav button.active {
+  background: transparent;
+  border-color: transparent;
+}
+.nav-active-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, var(--glow), transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow:
+    inset 3px 0 var(--accent),
+    0 4px 20px #0001;
+  pointer-events: none;
+}
+nav button > svg,
+nav button > span:not(.nav-active-surface) {
+  position: relative;
+  z-index: 1;
+}
+.group-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+header {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--border) 55%, transparent);
+}
+.session {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 8px 12px;
+  border-radius: 30px;
+}
+.search-box input {
+  border-radius: 10px;
+}
+main {
+  padding-top: 26px;
+}
+.dashboard-hero {
+  position: relative;
+  padding: 28px 30px;
+  min-height: 166px;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--border));
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 85% 130%,
+      color-mix(in srgb, var(--purple) 18%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(
+      110deg,
+      var(--surface),
+      color-mix(in srgb, var(--surface) 55%, transparent)
+    );
+  box-shadow: inset 0 1px #ffffff08;
+}
+.dashboard-hero:after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  right: -70px;
+  top: -100px;
+  border: 1px solid var(--glow);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px color-mix(in srgb, var(--accent) 3%, transparent),
+    0 0 0 70px color-mix(in srgb, var(--accent) 2%, transparent);
+  pointer-events: none;
+}
+.dashboard-hero > * {
+  position: relative;
+  z-index: 1;
+}
+h1 {
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 650;
+  letter-spacing: -1.6px;
+}
+.gradient-heading {
+  color: var(--text);
+  background: linear-gradient(
+    100deg,
+    var(--text) 20%,
+    color-mix(in srgb, var(--text) 65%, var(--accent)) 70%,
+    var(--purple)
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.eyebrow {
+  letter-spacing: 2.3px;
+}
+button.primary {
+  border-radius: 11px;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent) 70%, white),
+    var(--accent)
+  );
+  box-shadow:
+    0 4px 24px var(--glow),
+    inset 0 1px #ffffff70;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+button.primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 32px var(--glow),
+    inset 0 1px #fff8;
+}
+button.primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+.card {
+  border-radius: 18px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface) 94%, var(--accent)),
+    var(--surface) 55%
+  );
+  border-color: color-mix(in srgb, var(--border) 85%, var(--accent));
+  box-shadow:
+    inset 0 1px #ffffff06,
+    0 12px 30px #00000012;
+}
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.spotlight-card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    400px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+    var(--glow),
+    transparent 65%
+  );
+  transition: opacity 0.3s;
+}
+.spotlight-card:hover:before {
+  opacity: 0.65;
+}
+.spotlight-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+.metrics {
+  gap: 18px;
+}
+.metric {
+  --metric-color: var(--accent);
+  padding: 22px;
+}
+.metric.purple {
+  --metric-color: var(--purple);
+}
+.metric.green {
+  --metric-color: var(--green);
+}
+.metric.amber {
+  --metric-color: var(--warning);
+}
+.metric:after {
+  content: "";
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  right: -30px;
+  top: -35px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--metric-color) 12%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.metric-title {
+  font-size: 11px;
+}
+.metric-title > svg {
+  box-sizing: content-box;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, var(--metric-color) 20%, transparent);
+  background: color-mix(in srgb, var(--metric-color) 7%, transparent);
+  border-radius: 11px;
+  color: var(--metric-color);
+}
+.metric > strong {
+  margin-top: 8px;
+  font-size: clamp(25px, 2.5vw, 36px);
+  letter-spacing: -1.5px;
+}
+.metric-value {
+  display: inline-block;
+  animation: value-arrive 0.25s ease-out;
+}
+.metric-bar {
+  height: 4px;
+  background: color-mix(in srgb, var(--border) 70%, transparent);
+}
+.metric-bar > div {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--metric-color) 60%, transparent),
+    var(--metric-color)
+  ) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--metric-color) 25%, transparent);
+}
+.chart {
+  height: 230px;
+}
+.chart-card {
+  padding: 25px 24px 18px;
+}
+.chart-card .recharts-area-curve {
+  filter: drop-shadow(0 0 3px var(--glow));
+}
+.pill {
+  border-radius: 20px;
+  padding: 6px 10px;
+}
+.scan-card {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, var(--glow), transparent 60%),
+    var(--surface);
+  padding-top: 12px;
+}
+.scan-card .tag {
+  margin-top: 0;
+}
+.scan-card h2 {
+  font-size: 17px;
+}
+.scan-card button {
+  margin-top: 16px;
+}
+.reactor {
+  width: 158px;
+  height: 158px;
+  position: relative;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+.reactor-halo {
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  animation: reactor-breathe 5s ease-in-out infinite;
+}
+.reactor-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--glow);
+}
+.orbit-a {
+  inset: 14px;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--purple);
+  animation: orbit-spin 18s linear infinite;
+}
+.orbit-b {
+  inset: 31px;
+  border-left: 1px solid var(--accent);
+  border-right: 1px solid var(--purple);
+  animation: orbit-spin 12s linear infinite reverse;
+}
+.reactor-ticks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--accent);
+  stroke-opacity: 0.3;
+  stroke-width: 3;
+  stroke-dasharray: 1 11;
+}
+.reactor-core {
+  width: 70px;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--surface2), var(--surface));
+  border: 1px solid var(--glow);
+  border-radius: 22px;
+  box-shadow:
+    0 0 30px var(--glow),
+    inset 0 1px #ffffff15;
+}
+.reactor-core svg {
+  width: 48px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.reactor-pulse {
+  stroke: var(--purple);
+  stroke-width: 2;
+}
+.reactor-satellite {
+  position: absolute;
+  top: 12px;
+  left: 74px;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--accent);
+}
+.scan-orb {
+  filter: drop-shadow(0 0 12px var(--glow));
+}
+.scan-orb.running:before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 2px solid transparent;
+  border-top-color: var(--purple);
+  border-bottom-color: var(--accent);
+  border-radius: 50%;
+  animation: orbit-spin 4s linear infinite;
+}
+tr:hover td {
+  background: color-mix(in srgb, var(--accent) 3%, transparent);
+}
+.modal {
+  animation: dialog-arrive 0.2s ease-out;
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+.toast {
+  animation: dialog-arrive 0.2s ease-out;
+}
+@keyframes aurora-drift {
+  to {
+    transform: translate(-8%, 12%) scale(1.12);
+  }
+}
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes reactor-breathe {
+  50% {
+    transform: scale(1.15);
+    opacity: 0.5;
+  }
+}
+@keyframes value-arrive {
+  from {
+    opacity: 0.5;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dialog-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 1100px) {
+  .dashboard-hero {
+    padding: 24px;
+  }
+  .metric {
+    padding: 18px;
+  }
+}
+@media (max-width: 850px) {
+  .dashboard-hero {
+    padding: 22px;
+  }
+  .reactor {
+    width: 130px;
+    height: 130px;
+  }
+  .reactor-satellite {
+    left: 61px;
+  }
+  nav button > .nav-active-surface {
+    display: block;
+    position: absolute;
+  }
+}
+@media (max-width: 640px) {
+  .dashboard-hero {
+    padding: 20px;
+  }
+  .metric {
+    padding: 15px;
+  }
+  .metric-title > svg {
+    padding: 5px;
+  }
+  .metric-title {
+    font-size: 10px;
+  }
+  .session {
+    padding: 6px 8px;
+  }
+  h1 {
+    letter-spacing: -1px;
+  }
+}
+html[data-hidden="true"] *,
+html[data-hidden="true"] *:before,
+html[data-hidden="true"] *:after {
+  animation-play-state: paused !important;
+}
+html[data-reduced="true"] *,
+html[data-reduced="true"] *:before,
+html[data-reduced="true"] *:after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (min-width: 641px) and (max-width: 1150px) {
+  .scan-card {
+    grid-template-columns: 150px 1fr;
+  }
+  .scan-card .reactor {
+    grid-row: 1 / 5;
+    align-self: center;
+  }
+}
+.card {
+  animation: card-arrive 0.45s both;
+}
+.metrics .card:nth-child(2) {
+  animation-delay: 0.045s;
+}
+.metrics .card:nth-child(3) {
+  animation-delay: 0.09s;
+}
+.metrics .card:nth-child(4) {
+  animation-delay: 0.135s;
+}
+@keyframes card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
