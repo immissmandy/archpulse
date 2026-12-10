@@ -9,6 +9,8 @@ jobs:
     steps:
       - run: pacman -Syu --noconfirm git rust nodejs npm webkit2gtk-4.1 gtk3 libayatana-appindicator librsvg openssl dbus python
       - uses: actions/checkout@v4
+      - name: Trust the checked-out workspace inside the build container
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: npm --prefix apps/desktop ci
       - run: bash scripts/check.sh
       - run: cargo build --release --locked -p archpulse -p archpulse-daemon --features tauri/custom-protocol -j 2
